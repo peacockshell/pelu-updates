@@ -1,72 +1,162 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pelû · Mac</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pelû is a lightweight Mac editor for shell scripts, configuration files and everyday notes.">
+<title>Pelû — Script editor for Mac</title>
 <style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#262425;color:#f1e9da;font:16px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1170px;padding:0 5%;margin:auto}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}header{padding:26px 0}img{width:96px}a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0;font:inherit}nav{font-size:14px}nav div{border-radius:10px;padding:4px;background:#373436;white-space:nowrap}nav button{border-radius:7px;font-size:13px;padding:5px 12px}button[aria-pressed=true],.cta{background:#c7d5b4;color:#282826}a:hover{text-decoration:underline}button:hover{filter:brightness(1.2)}.hero{display:grid;grid-template-columns:4fr 5fr;gap:5%;align-items:center;padding:60px 0 95px}h1{hyphens:auto;overflow-wrap:break-word}h1,h2{font:normal clamp(40px,5.3vw,69px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:19px 0}h2{font-size:clamp(31px,4vw,46px)}p,small,footer{color:#cfc5ba}small{font-size:13px;display:block;margin-top:16px}.eyebrow{font:12px monospace;letter-spacing:.14em;color:#baceaa}.cta{display:inline-block;padding:12px 20px;border-radius:11px;margin:12px 0 0;font-weight:600;font-size:15px}.art{padding:10% 6%;border-radius:24px;background:radial-gradient(ellipse at 90% 80%,#a17b60,transparent 65%),radial-gradient(ellipse at 10% 5%,#cdb293,transparent 60%),linear-gradient(140deg,#716655,#555950 50%,#bca98a)}.window{display:grid;grid-template-columns:31% 1fr;overflow:hidden;border-radius:13px;box-shadow:0 16px 44px #1a15175c;font-size:clamp(10px,1vw,14px)}aside{background:#312f2c73;padding:13% 9%}aside img{width:56%;display:block;margin:16% 3%}aside span{display:block;padding:6% 4%;white-space:nowrap}.sel{background:#cadca52b;border-radius:6px}.dots{display:flex;gap:5px}.dots i{background:#f18c7c;width:.68em;height:.68em;border-radius:50%}.dots i+i{background:#f4c266}.dots i:last-child{background:#99c581}.editor{background:#2d2b2c;padding:6% 5%;font:1em/1.9 monospace}.editor span{padding:5px 9px;background:#464240;border-radius:5px}pre{font:inherit;margin:12% 0 21%}b{font-weight:400;color:#f8d184}em{color:#adc79e;font-style:normal}strong{font-weight:400;color:#efb194}u{color:#add2eb;text-decoration:none}.status{font-size:.85em;color:#cbbfb1}.bar{margin-bottom:20px}.pdf{color:#f2bf97;white-space:nowrap}#guide{scroll-margin-top:30px}details{border-top:1px solid #ffffff1c}summary{display:flex;align-items:center;gap:3%;padding:22px 0;list-style:none;cursor:pointer;font-size:19px}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;color:#c5b9aa}details[open] summary:after{content:'−'}summary span{color:#adc79e;font:14px monospace}.body{margin:0 5% 30px;max-width:720px}.body p{margin:4px 0 20px}.keys{display:flex;justify-content:space-between;padding:6px 0}kbd{color:#fac896}footer{border-top:1px solid #ffffff1c;padding:32px 0 50px;font-size:14px;margin-top:55px;flex-wrap:wrap}footer a{color:#bed4e0}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:25px 0 52px;gap:36px}header img{width:74px}nav{gap:9px;font-size:13px}.window{font-size:clamp(9px,2.55vw,16px)}.bar{align-items:baseline;flex-wrap:wrap;gap:0}summary{font-size:17px}.body{margin:0 0 25px}h1{font-size:clamp(40px,10vw,60px)}.art{padding:8% 4%}.editor{padding:5% 4%}}
-.feedbackRow{margin-top:46px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.feedbackRow p{margin:0}
-#feedback{display:inline-flex;gap:9px;align-items:center;background:#c7d5b41a;color:#d4e3c1;border-radius:11px;padding:11px 17px;font-size:15px;font-weight:600}
-#feedback:hover{background:#c7d5b42b}
-#install{border:none;margin-top:6px;font-size:14px;color:#d6cdc2}
-#install summary{padding:6px 0;font-size:15px;color:#c7d5b4;justify-content:flex-start;gap:9px}
-#install summary:after{margin:0;color:inherit}
-#install[open]{background:#ffffff06;border-radius:14px;padding:12px 18px}#install li::marker{color:#c7d5b4}#install ol{padding-left:20px;margin:10px 0}
-#install li{margin-bottom:9px}
-#install a{color:#bed4e0}
-#origin{flex-basis:100%;font:italic 17px/1.5 Georgia,serif;color:#c7d5b4}
-@media(max-width:400px){header{gap:6px}header img{width:60px}nav button{padding:5px 8px}.bar{column-gap:14px}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f4eada;--muted:#c8bfb6;--sage:#c5d6b2;--gold:#f6cf84;--peach:#f5b38e;--blue:#abd1e9;--lav:#c9b9df}
+body{margin:0;background:#262425;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1140px;margin:auto;padding:0 clamp(18px,5vw,56px)}
+header,nav,.lang,.tabs,.status,.lights,.files div,.links{display:flex;align-items:center}
+header{justify-content:space-between;padding:19px 0}
+header img{width:96px;display:block}
+nav{gap:25px;font-size:14px}
+a,button,summary{cursor:pointer;color:inherit;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+.lang{padding:4px;background:#ffffff0d;border-radius:11px}
+button{font-size:13px;font-weight:500;line-height:1.4;font-family:inherit;background:transparent;border:0;padding:6px 11px;border-radius:8px}
+button[aria-pressed=true]{background:var(--sage);color:#282726}
+.hero{text-align:center;padding:clamp(30px,4vw,62px) 0 38px}
+h1,h2{font:normal clamp(44px,6.6vw,76px)/1.09 Georgia,serif;letter-spacing:-.048em;margin:0;text-wrap:balance}
+h1 em{color:var(--sage);display:inline-block}
+p{margin:0;color:var(--muted)}
+#intro{font-size:clamp(17px,1.85vw,20px);max-width:650px;margin:19px auto 25px;text-wrap:balance}
+.cta{display:inline-flex;align-items:center;gap:11px;font-size:16px;font-weight:600;letter-spacing:-.01em;padding:13px 22px;border-radius:12px;background:var(--sage);color:#262921}
+.cta:hover{background:#d2e1c2;text-decoration:none}
+svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+small{display:block;font-size:13px;color:#bcb3ad;margin:11px auto 4px}
+details{max-width:480px;margin:auto;font-size:14px;scroll-margin-top:24px}
+summary{list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--sage);padding:6px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:15px}
+details[open] svg{transform:rotate(180deg)}
+#installSteps{text-align:left;background:#ffffff08;border-radius:16px;padding:18px 23px;margin-top:8px}
+ol{padding-left:19px;margin:0 0 10px}
+li::marker,#installSteps a{color:var(--sage)}
+#installSteps a{white-space:nowrap;text-decoration:underline}
+.art{container-type:inline-size;background:radial-gradient(ellipse at 88% 0%,#b1846d,transparent 55%),radial-gradient(ellipse at 7% 20%,#c7af8d,transparent 60%),radial-gradient(ellipse at 10% 93%,#665c48,transparent 49%),linear-gradient(125deg,#716a51,#84917c 50%,#d3b696);padding:5%;border-radius:25px;overflow:hidden;margin:0}
+.window{font-size:1.88cqw;display:grid;grid-template-columns:24% 1fr;overflow:hidden;border-radius:1em;box-shadow:0 .9em 2.7em #130f163f}
+aside{background:#29252890;color:#f4ecde;padding:1.05em .78em;display:flex;flex-direction:column}
+.lights{gap:.49em;margin-left:.25em}
+.lights i{width:.73em;height:.73em;border-radius:50%;background:#ff7162}
+.lights i+i{background:#f4c259}.lights i:last-child{background:#81c86b}
+aside img{width:5.3em;margin:.5em .1em}
+.files div{gap:.68em;padding:.46em .65em;border-radius:.5em;font-size:.94em}
+.files .search{background:#ffffff12;margin-bottom:.8em;color:#e1d9cc}
+.files .file{padding-left:1.45em}
+.sel{background:#d0dea62b}
+.files svg,.tabs svg,.status svg{width:1.1em;height:1.1em}
+.files .settings{margin-top:auto}
+.green{color:#b4ce9e}.orange{color:var(--peach)}.blue{color:var(--blue)}.gold{color:var(--gold)}.lav{color:var(--lav)}
+.editor{background:#2d2b2c;padding:1.3em 1.1em .85em;display:flex;flex-direction:column;min-width:0}
+.tabs{gap:1.6em;color:#c5b9ae;font-size:.95em}
+.tabs span{display:flex;align-items:center;gap:.6em}
+.tabs span:first-child{background:#ffffff1d;border-radius:.55em;padding:.45em .85em;color:#fff4e6}
+.tabs span svg:last-child{margin-left:.45em;color:#ccc3bb}
+.tabs>svg:last-child,.status span:first-child{margin-left:auto}
+pre{font:1.06em/1.67 ui-monospace,"SFMono-Regular",Menlo,monospace;counter-reset:line;margin:1.25em 0 1.6em;white-space:normal}
+code{display:block;font:inherit;white-space:pre;border-radius:.32em}
+code:before{counter-increment:line;content:counter(line);display:inline-block;text-align:right;width:2em;margin-right:1.55em;color:#b1a89f;font-size:.84em}
+code:last-child{background:#ffffff09}
+.status{gap:1.4em;font-size:.8em;color:#d1c6b9;margin-top:auto}
+.status i{display:inline-block;background:#afc39d;border-radius:100%;height:.55em;width:.55em;margin-right:.38em}
+.features{padding:clamp(62px,8vw,106px) 0 68px}
+h2{font-size:clamp(34px,4.4vw,52px);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 6%;margin-top:50px}
+article svg{width:27px;height:27px;stroke-width:1.5}
+h3{font-weight:550;letter-spacing:-.02em;font-size:19px;margin:10px 0 5px}
+article p{font-size:15px}
+footer{padding:32px 0 44px;border-top:1px solid #ffffff17;text-align:center}
+#origin{font:italic 18px/1.5 Georgia,serif;color:var(--sage);text-wrap:balance}
+.links{justify-content:center;flex-wrap:wrap;gap:12px 27px;margin-top:24px;color:#d6cec4;font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:32px 22px}.art{padding:3%;border-radius:16px}header img{width:82px}.hero{padding-top:24px}h1 em{display:block}}
+@media(max-width:540px){nav{gap:14px;font-size:13px}header img{width:72px}button{padding:6px 9px}.hero{padding:23px 0 28px}.art{margin:0 -7px;padding:4% 2.8%}.window{display:block;font-size:2.45cqw}aside{display:none}.editor{padding:1.2em .9em}.grid{grid-template-columns:1fr;gap:24px;margin-top:32px}article{display:grid;grid-template-columns:34px 1fr;gap:2px 9px}article p{grid-column:2}article svg{width:23px;height:23px;margin-top:3px}h3{margin:0;font-size:18px}small{font-size:12px}.features{padding-bottom:42px}.links{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}#origin{font-size:16px}}
 </style>
-<main><header><a href="#top" id="top"><img src="wordmark.png" alt="Pelû"></a><nav><a href="#guide" id="guideLink"></a><div><button id="de" lang="de">DE</button><button id="en" lang="en">EN</button></div></nav></header>
-<section class="hero"><div><div class="eyebrow">PELÛ &nbsp; / &nbsp; MACOS 14+</div><h1 id="title"></h1><p id="intro"></p><a class="cta" id="download" href="https://github.com/peacockshell/pelu-updates/releases/tag/build-22"></a><small id="notice"></small><details id="install"><summary id="installTitle"></summary><div id="installSteps"></div></details></div>
-<div class="art" aria-hidden="true"><div class="window"><aside><div class="dots"><i></i><i></i><i></i></div><img src="wordmark.png" alt=""><span>⌄ &nbsp; Notes</span><span class="sel"><em>›_</em> setup.sh</span><span><b>{}</b> app.json</span><span><u>≡</u> Plan.md</span></aside><div class="editor"><span><em>›_</em> setup.sh &nbsp; ×</span> &nbsp; +
-<pre><b>#!/bin/bash</b>
-<em># Morning routine</em>
-name=<strong>"World"</strong>
-
-<b>echo</b> <strong>"Hello, <u>$name</u>"</strong>
-<b>cd</b> ~/Notes
-<b>ls</b> -la</pre><div class="status"><em>●</em> Saved &nbsp; &nbsp; Bash &nbsp; UTF-8</div></div></div></div></section>
-<section id="guide"><div class="bar"><h2 id="heading"></h2><a id="pdf" class="pdf" download></a></div><div id="chapters"></div></section>
-<div class="feedbackRow"><p id="question"></p><a id="feedback" href="https://tally.so/r/aOxvvv" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-3.8A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg><span id="feedbackLabel"></span></a></div>
-<footer><span id="origin"></span><span>Pelû &nbsp; · &nbsp; Intel &amp; Apple Silicon</span><a id="releases" href="https://github.com/peacockshell/pelu-updates/releases"></a></footer></main>
+<main>
+<header><img src="wordmark.png" alt="Pelû"><nav><a id="guideLink" href="#guide"></a><div class="lang"><button id="de" lang="de">DE</button><button id="en" lang="en">EN</button></div></nav></header>
+<section class="hero">
+<h1><span id="title"></span> <em id="accent"></em></h1>
+<p id="intro"></p>
+<a class="cta" href="https://github.com/peacockshell/pelu-updates/releases/download/build-22/Pelu-0.22-22.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download"></span></a>
+<small id="notice"></small>
+<details id="install"><summary><span id="installTitle"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="installSteps"></div></details>
+</section>
+<figure class="art" role="img" id="preview">
+<div class="window" aria-hidden="true">
+<aside class="files"><section class="lights"><i></i><i></i><i></i></section><img src="wordmark.png" alt="">
+<div class="search"><i data-icon="search"></i>Search</div>
+<div><i data-icon="folder"></i>Scripts</div>
+<div class="file sel"><i data-icon="shell" class="green"></i>backup.sh</div>
+<div class="file"><i data-icon="stack" class="orange"></i>deploy.yaml</div>
+<div class="file"><i data-icon="braces" class="gold"></i>config.json</div>
+<div class="file"><i data-icon="doc" class="lav"></i>README.md</div>
+<div class="file"><i data-icon="doc" class="blue"></i>notes.txt</div>
+<div class="settings"><i data-icon="settings"></i>Settings</div></aside>
+<div class="editor">
+<div class="tabs"><span><i data-icon="shell" class="green"></i>backup.sh<i data-icon="close"></i></span><span><i data-icon="stack" class="orange"></i>deploy.yaml</span><i data-icon="plus"></i><i data-icon="search"></i></div>
+<pre><code class="gold">#!/bin/bash</code>
+<code><span class="gold">set</span> -euo pipefail</code>
+<code> </code>
+<code class="green"># Back up today's notes</code>
+<code>today=$(<span class="blue">date</span> +%F)</code>
+<code>folder=<span class="orange">"<span class="blue">$HOME</span>/Backups"</span></code>
+<code> </code>
+<code><span class="gold">mkdir</span> -p <span class="orange">"<span class="blue">$folder</span>"</span></code>
+<code><span class="gold">cd</span> <span class="orange">"<span class="blue">$HOME</span>/Notes"</span></code>
+<code><span class="gold">tar</span> -czf <span class="orange">"<span class="blue">$folder</span>/<span class="blue">$today</span>.tar.gz"</span> .</code>
+<code> </code>
+<code><span class="gold">echo</span> <span class="orange">"Backup complete."</span></code></pre>
+<div class="status">Ln 12 &nbsp; Col 24 <span><i></i> Saved</span><span>Bash</span><span>UTF-8</span></div>
+</div></div></figure>
+<section class="features" id="features"><h2 id="heading"></h2><div class="grid"></div></section>
+<footer id="guide"><p id="origin"></p><div class="links"><a id="pdf" download></a><a id="releases" href="https://github.com/peacockshell/pelu-updates/releases"></a><a id="feedback" href="https://tally.so/r/aOxvvv" target="_blank" rel="noopener noreferrer">Feedback</a><a href="https://github.com/peacockshell/pelu-updates">GitHub ↗</a></div></footer>
+</main>
 <script>
-const data={
- de:[
-  ['Erste Notiz','Wähle mit „Add Folder“ einen Ordner und drücke ⌘N. Pelû speichert automatisch, sobald du kurz aufhörst zu tippen.'],
-  ['Tabs','Ein Klick auf eine Datei zeigt die Vorschau. Ein Doppelklick lässt den Tab offen. Mit + erstellst du eine neue Notiz.'],
-  ['Tastenkürzel',[['Neue Notiz','⌘N'],['Suchen','⌘F'],['Tab schließen','⌘W'],['Versionsverlauf','⌥⌘Y']]]
- ],
- en:[
-  ['First note','Choose a folder with Add Folder, then press ⌘N. Pelû saves automatically when you pause typing.'],
-  ['Tabs','Click a file to preview it. Double-click to keep the tab open. Click + to start a new note.'],
-  ['Shortcuts',[['New note','⌘N'],['Find','⌘F'],['Close tab','⌘W'],['Version history','⌥⌘Y']]]
- ]
-};
+const paths={
+shell:'m4 6 6 6-6 6M12 18h8',folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+stack:'m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5M2 17l10 5 10-5',
+braces:'M9 3Q5 3 5 7v2q0 3-3 3 3 0 3 3v2q0 4 4 4M15 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4',
+doc:'M5 3h10l4 4v14H5ZM9 11h6m-6 5h6',
+settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
+close:'M6 6l12 12M18 6 6 18',plus:'M12 4v16M4 12h16',
+save:'M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4 9-10',
+compare:'M12 2v20M8 5H4v14h4m8 0h4V5h-4',
+theme:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20M16 5v14M19 6v12',
+feather:'M3 21 16 8M6 18V9l5-5a6.4 6.4 0 0 1 9 9l-2 2h-5l-3 3Z'};
+const icon=(key,color='')=>`<svg aria-hidden="true" class="${color}" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon,i.className));
+const icons=['feather','shell','save','compare','theme','search'];
+const colors=['green','orange','blue','gold','lav','green'];
+const features={
+de:[['Direkt loslegen','Öffne eine Datei oder einen Ordner. Kein Projekt anlegen, keine Plugins installieren.'],['Skripte und Konfiguration','Syntaxfarben für Bash, Python und YAML machen deinen Code leichter lesbar.'],['Automatisch speichern','Pelû speichert deine Änderungen, sobald du kurz aufhörst zu tippen.'],['Dateien vergleichen','Vergleiche zwei Dateien oder stelle eine frühere Version wieder her.'],['Deine Arbeitsfläche','Wähle ein helles oder dunkles Design und passe die Transparenz an.'],['Ordner durchsuchen','Finde einen Dateinamen oder springe direkt zur gesuchten Textstelle.']],
+en:[['Open and go','Open a file or folder and start editing. No projects to set up or plugins to install.'],['Scripts and configs','Syntax highlighting makes Bash, Python and YAML easier to read.'],['Automatic saving','Pelû saves your changes whenever you pause typing.'],['Compare and restore','See what changed between two files or restore an earlier version.'],['Make it yours','Choose a light or dark theme and adjust the transparency.'],['Search across files','Find a file by name or jump straight to a matching line of text.']]};
 const el=id=>document.getElementById(id);
-
 function change(lang){
 const de=lang==='de';
-el('origin').textContent=de?'Pelû kommt vom kurdischen Wort „pel“ für „Blatt“.':'Pelû takes its name from the Kurdish word “pel”, meaning “leaf”.';
-el('question').textContent=de?'Fehler entdeckt oder eine Idee für Pelû?':'Found a bug or have an idea for Pelû?';
-el('feedbackLabel').textContent=de?'Feedback geben':'Give feedback';
 document.documentElement.lang=lang;
+document.title=de?'Pelû – Skripteditor für Mac':'Pelû — Script editor for Mac';
 for(const l of ['de','en'])el(l).setAttribute('aria-pressed',String(lang===l));
+el('origin').textContent=de?'Pelû kommt vom kurdischen Wort „pel“ für „Blatt“.':'Pelû takes its name from the Kurdish word “pel”, meaning “leaf”.';
+el('preview').setAttribute('aria-label',de?'Illustration von Pelû in Soft Dark mit einem Bash-Skript für Backups':'Illustration of Pelû in Soft Dark with a Bash backup script');
 el('installTitle').textContent=de?'Pelû zum ersten Mal öffnen':'Opening Pelû for the first time';
 el('installSteps').innerHTML=de?
-`<ol><li>Unter „Assets“ die ZIP-Datei laden und entpacken.</li>
+`<ol><li>Die heruntergeladene ZIP-Datei entpacken.</li>
 <li>Pelu.app in „Programme“ ziehen und dort öffnen.</li></ol>
 <p>Pelû ist noch nicht von Apple notarisiert. Falls macOS die App nicht verifizieren kann, öffne sie nur bei vertrauenswürdiger Quelle über <b>Systemeinstellungen → Datenschutz und Sicherheit → Dennoch öffnen</b>. <a href="https://support.apple.com/de-de/102445">Mehr bei Apple ↗</a></p>`:
-`<ol><li>Download the ZIP file under Assets and unzip it.</li>
+`<ol><li>Unzip the downloaded file.</li>
 <li>Drag Pelu.app to Applications and open it there.</li></ol>
 <p>Pelû isn’t notarized by Apple yet. If macOS can’t verify the app, use <b>System Settings → Privacy &amp; Security → Open Anyway</b> only if you trust the source. <a href="https://support.apple.com/en-us/102445">Apple’s guide ↗</a></p>`;
-const copy=de?['Kurzanleitung','Einfach loslegen.','Für eine Notiz oder ein Skript brauchst du kein ganzes Projekt. Öffne eine Datei oder einen Ordner auf deinem Mac und schreib direkt los.','Pelû 0.22 für Mac laden','Stabile Version · Intel und Apple Silicon','Kurzanleitung','Handbuch als PDF ↓','Alle Versionen und Betas ↗']:['Quick guide','Just start writing.','A note or a script shouldn’t need a whole project. Open a file or folder on your Mac and start typing.','Get Pelû 0.22 for Mac','Stable release · Intel and Apple Silicon','Quick guide','Full guide (PDF) ↓','All releases and betas ↗'];
-['guideLink','title','intro','download','notice','heading','pdf','releases'].forEach((id,i)=>el(id).textContent=copy[i]);
+const copy=de?['Funktionen','Skripte schreiben.','Ohne Setup.','Ein schlanker Editor für Skripte, Konfigurationsdateien und Notizen auf dem Mac.','Für Mac laden','Alles Wichtige auf einen Blick.','Handbuch (PDF) ↓','Versionshinweise']:['Features','Write scripts.','Skip the setup.','A lightweight Mac editor for scripts, configuration files and everyday notes.','Download for Mac','Everything you need. Beautifully simple.','User guide (PDF) ↓','Release notes'];
+['guideLink','title','accent','intro','download','heading','pdf','releases'].forEach((id,i)=>el(id).textContent=copy[i]);
+
+el('notice').textContent='Pelû 0.22 · macOS 14+ · Intel & Apple Silicon';
 el('pdf').href='Pelu-'+lang.toUpperCase()+'.pdf';
-const old=[...document.querySelectorAll('#chapters details')].map(x=>x.open);
-el('chapters').innerHTML=data[lang].map(([title,body],i)=>{
- const content=Array.isArray(body)?body.map(([label,key])=>`<div class="keys">${label}<kbd>${key}</kbd></div>`).join(''):`<p>${body}</p>`;
- return `<details ${old[i]?'open':''}><summary><span>0${i+1}</span>${title}</summary><div class="body">${content}</div></details>`;
-}).join('');
+document.querySelector('.grid').innerHTML=features[lang].map(([title,body],i)=>`<article>${icon(icons[i],colors[i])}<h3>${title}</h3><p>${body}</p></article>`).join('');
 }
 const u=new URL(location.href);change((u.searchParams.get('lang')||navigator.language).startsWith('de')?'de':'en');
 for(const l of ['de','en'])el(l).onclick=()=>{change(l);const url=new URL(location.href);url.searchParams.set('lang',l);history.replaceState(null,'',url)};
+if(location.hash==='#install')el('install').open=true;
 </script></html>
