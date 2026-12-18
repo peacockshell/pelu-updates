@@ -6,9 +6,15 @@
 .feedbackRow p{margin:0}
 #feedback{display:inline-flex;gap:9px;align-items:center;background:#c7d5b41a;color:#d4e3c1;border-radius:11px;padding:11px 17px;font-size:15px;font-weight:600}
 #feedback:hover{background:#c7d5b42b}
+#install{border:none;margin-top:6px;font-size:14px;color:#d6cdc2}
+#install summary{padding:6px 0;font-size:15px;color:#c7d5b4;justify-content:flex-start;gap:9px}
+#install summary:after{margin:0;color:inherit}
+#install ol{padding-left:20px;margin:10px 0}
+#install li{margin-bottom:9px}
+#install a{color:#bed4e0}
 </style>
 <main><header><a href="#top" id="top"><img src="wordmark.png" alt="Pelû"></a><nav><a href="#guide" id="guideLink"></a><div><button id="de" lang="de">DE</button><button id="en" lang="en">EN</button></div></nav></header>
-<section class="hero"><div><div class="eyebrow">PELÛ &nbsp; / &nbsp; MACOS 14+</div><h1 id="title"></h1><p id="intro"></p><a class="cta" id="download" href="https://github.com/peacockshell/pelu-updates/releases/tag/build-22"></a><small id="notice"></small></div>
+<section class="hero"><div><div class="eyebrow">PELÛ &nbsp; / &nbsp; MACOS 14+</div><h1 id="title"></h1><p id="intro"></p><a class="cta" id="download" href="https://github.com/peacockshell/pelu-updates/releases/tag/build-22"></a><small id="notice"></small><details id="install"><summary id="installTitle"></summary><div id="installSteps"></div></details></div>
 <div class="art" aria-hidden="true"><div class="window"><aside><div class="dots"><i></i><i></i><i></i></div><img src="wordmark.png" alt=""><span>⌄ &nbsp; Notes</span><span class="sel"><em>›_</em> setup.sh</span><span><b>{}</b> app.json</span><span><u>≡</u> Plan.md</span></aside><div class="editor"><span><em>›_</em> setup.sh &nbsp; ×</span> &nbsp; +
 <pre><b>#!/bin/bash</b>
 <em># Morning routine</em>
@@ -32,10 +38,22 @@ const subject=de?'Feedback zu Pelû':'Pelû feedback';
 const body=de?'Hallo Pelû-Team,\r\n\r\n':'Hi Pelû team,\r\n\r\n';
 el('feedback').href='mailto:'+feedbackEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);document.documentElement.lang=lang;
 for(const l of ['de','en'])el(l).setAttribute('aria-pressed',String(lang===l));
-const copy=de?['Handbuch','Einfach loslegen.','Für eine Notiz oder ein Skript brauchst du kein ganzes Projekt. Öffne eine Datei oder einen Ordner auf deinem Mac und schreib direkt los.','Pelû 0.22 für Mac laden','Stabile Version · Nicht von Apple notarisiert. Auf Firmen-Macs bitte die IT fragen.','Pelû im Alltag','PDF laden ↓','Alle Versionen und Betas ↗']:['User guide','Just start writing.','A note or a script shouldn’t need a whole project. Open a file or folder on your Mac and start typing.','Get Pelû 0.22 for Mac','Stable release · Not notarized by Apple. On a work Mac, check with IT.','Using Pelû','Download PDF ↓','All releases and betas ↗'];
+el('installTitle').textContent=de?'Pelû zum ersten Mal öffnen':'Opening Pelû for the first time';
+el('installSteps').innerHTML=de?
+`<ol><li>Lade unter „Assets“ die ZIP-Datei von Pelû herunter. Entpacke sie und verschiebe Pelu.app in den Ordner „Programme“.</li>
+<li>Öffne Pelû per Doppelklick. Startet die App, bist du fertig.</li>
+<li>Falls macOS Pelû nicht verifizieren kann, schließe den Hinweis. Pelû ist lokal signiert und bisher nicht von Apple notarisiert.</li>
+<li>Wenn du der Quelle vertraust und die App geprüft hast, öffne <b>Systemeinstellungen → Datenschutz und Sicherheit</b>. Klicke bei Pelû auf <b>„Dennoch öffnen“</b> und bestätige.</li></ol>
+Auf einem Firmen-Mac hilft dir bei Einschränkungen deine IT. <a href="https://support.apple.com/de-de/102445">Mehr bei Apple ↗</a>`:
+`<ol><li>Under Assets, download the Pelû ZIP file. Unzip it and drag Pelu.app to Applications.</li>
+<li>Double-click Pelû. If it opens, you’re all set.</li>
+<li>If macOS can’t verify Pelû, dismiss the message. Pelû is signed locally and hasn’t been notarized by Apple yet.</li>
+<li>If you trust the source and have checked the app, go to <b>System Settings → Privacy &amp; Security</b>. Click <b>Open Anyway</b> next to Pelû and confirm.</li></ol>
+On a managed Mac, contact your IT team if access is restricted. <a href="https://support.apple.com/en-us/102445">Learn more at Apple ↗</a>`;
+const copy=de?['Handbuch','Einfach loslegen.','Für eine Notiz oder ein Skript brauchst du kein ganzes Projekt. Öffne eine Datei oder einen Ordner auf deinem Mac und schreib direkt los.','Pelû 0.22 für Mac laden','Stabile Version · Intel und Apple Silicon','Pelû im Alltag','PDF laden ↓','Alle Versionen und Betas ↗']:['User guide','Just start writing.','A note or a script shouldn’t need a whole project. Open a file or folder on your Mac and start typing.','Get Pelû 0.22 for Mac','Stable release · Intel and Apple Silicon','Using Pelû','Download PDF ↓','All releases and betas ↗'];
 ['guideLink','title','intro','download','notice','heading','pdf','releases'].forEach((id,i)=>el(id).textContent=copy[i]);
 el('pdf').href='Pelu-'+lang.toUpperCase()+'.pdf';
-const old=[...document.querySelectorAll('details')].map(x=>x.open);
+const old=[...document.querySelectorAll('#chapters details')].map(x=>x.open);
 el('chapters').innerHTML=data[lang].map(([title,rows],i)=>'<details '+((old[i]??(i===0))?'open':'')+'><summary><span>0'+(i+1)+'</span>'+title+'</summary><div class="body">'+rows.map(([a,b])=>i===5?'<div class="keys">'+a+'<kbd>'+b+'</kbd></div>':'<b>'+a+'</b><p>'+b+'</p>').join('')+'</div></details>').join('');
 }
 const u=new URL(location.href);change((u.searchParams.get('lang')||navigator.language).startsWith('de')?'de':'en');
