@@ -93,13 +93,9 @@ footer{padding:32px 0 44px;border-top:1px solid #ffffff17;text-align:center}
  
 .compare{width:min(94vw,1510px);position:relative;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,36px)}
 .pane{min-width:0}
-.expand{display:flex;align-items:center;gap:9px;margin:0 auto 11px;color:var(--ink);font-size:15px}
-.expand svg{width:16px;height:16px;stroke-width:1.6;color:var(--sage)}
-.expand span{font-size:19px;line-height:1;color:#c0b6a9}
-.expand:hover,.expand[aria-pressed=true]{background:#ffffff0e;color:var(--ink)}
+.theme-name{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 auto 11px;color:var(--ink);font-size:15px}
+.theme-name svg{width:16px;height:16px;stroke-width:1.6;color:var(--sage)}
 .compare .art{padding:3.3%;margin:0;border-radius:18px}
-.compare.dark,.compare.sand{grid-template-columns:minmax(0,1fr);max-width:1030px}
-.compare.dark .pane:last-child,.compare.sand .pane:first-child{display:none}
 .hero{padding-bottom:20px}
 @media(max-width:940px){.compare{grid-template-columns:minmax(0,1fr);width:100%;gap:22px}}
 @font-face{font-family:"DM Sans";src:url("dm.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
@@ -214,7 +210,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <details id="install"><summary><span id="installTitle"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="installSteps"></div></details>
 </section>
 <section class="compare" id="pair">
-<div class="pane"><button class="expand" id="darkButton" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg> Soft Dark <span>⤢</span></button><figure class="art" role="img" id="preview">
+<div class="pane"><div class="theme-name"><svg viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg> Soft Dark</div><figure class="art" role="img" id="preview">
 <div class="window" aria-hidden="true">
 <aside class="files"><section class="lights"><i></i><i></i><i></i></section><img src="wordmark.png" alt="">
 <div class="search"><i data-icon="search"></i>Search</div>
@@ -241,7 +237,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <code><span class="gold">echo</span> <span class="orange">"Backup complete."</span></code></pre>
 <div class="status">Ln 12 &nbsp; Col 24 <span><i></i> Saved</span><span>Bash</span><span>UTF-8</span></div>
 </div></div></figure></div>
-<div class="pane"><button class="expand" id="sandButton" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg> Sand <span>⤢</span></button><figure class="art sand" role="img" id="light">
+<div class="pane"><div class="theme-name"><svg viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg> Sand</div><figure class="art sand" role="img" id="light">
 <div class="window" aria-hidden="true">
 <aside class="files"><section class="lights"><i></i><i></i><i></i></section><img src="wordmark.png" alt="">
 <div class="search"><i data-icon="search"></i>Search</div>
@@ -329,18 +325,6 @@ el('notice').textContent='Pelû 0.22 · macOS 14+ · Intel & Apple Silicon';
 el('pdf').href='https://peacockshell.github.io/pelu-updates/Pelu-'+lang.toUpperCase()+'.pdf';
 document.querySelector('.grid').innerHTML=features[lang].map(([title,body],i)=>`<article>${icon(icons[i],colors[i])}<h3>${title}</h3><p>${body}</p></article>`).join('');
 }
-function zoom(mode){
-const pair=el('pair');
-pair.className=pair.classList.contains(mode)?'compare':'compare '+mode;
-for(const type of ['dark','sand']) {
- const on=pair.classList.contains(type);
- const button=el(type+'Button');
- button.setAttribute('aria-pressed',String(on));
- button.querySelector('span').textContent=on?'×':'⤢';
-}
-}
-for(const type of ['dark','sand'])el(type+'Button').onclick=()=>zoom(type);
-document.addEventListener('keydown',e=>{if(e.key==='Escape') {const pair=el('pair');if(pair.classList.length>1)zoom(pair.classList[1])}});
 const u=new URL(location.href);change((u.searchParams.get('lang')||navigator.language).startsWith('de')?'de':'en');
 for(const l of ['de','en'])el(l).onclick=()=>{change(l);const url=new URL(location.href);url.searchParams.set('lang',l);if(location.protocol!=='file:')history.replaceState(null,'',url)};
 if(location.hash==='#install')el('install').open=true;
