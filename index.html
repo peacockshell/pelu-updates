@@ -9,7 +9,7 @@
 #install{border:none;margin-top:6px;font-size:14px;color:#d6cdc2}
 #install summary{padding:6px 0;font-size:15px;color:#c7d5b4;justify-content:flex-start;gap:9px}
 #install summary:after{margin:0;color:inherit}
-#install ol{padding-left:20px;margin:10px 0}
+#install[open]{background:#ffffff06;border-radius:14px;padding:12px 18px}#install li::marker{color:#c7d5b4}#install ol{padding-left:20px;margin:10px 0}
 #install li{margin-bottom:9px}
 #install a{color:#bed4e0}
 </style>
@@ -40,16 +40,24 @@ el('feedback').href='mailto:'+feedbackEmail+'?subject='+encodeURIComponent(subje
 for(const l of ['de','en'])el(l).setAttribute('aria-pressed',String(lang===l));
 el('installTitle').textContent=de?'Pelû zum ersten Mal öffnen':'Opening Pelû for the first time';
 el('installSteps').innerHTML=de?
-`<ol><li>Lade unter „Assets“ die ZIP-Datei von Pelû herunter. Entpacke sie und verschiebe Pelu.app in den Ordner „Programme“.</li>
-<li>Öffne Pelû per Doppelklick. Startet die App, bist du fertig.</li>
-<li>Falls macOS Pelû nicht verifizieren kann, schließe den Hinweis. Pelû ist lokal signiert und bisher nicht von Apple notarisiert.</li>
-<li>Wenn du der Quelle vertraust und die App geprüft hast, öffne <b>Systemeinstellungen → Datenschutz und Sicherheit</b>. Klicke bei Pelû auf <b>„Dennoch öffnen“</b> und bestätige.</li></ol>
-Auf einem Firmen-Mac hilft dir bei Einschränkungen deine IT. <a href="https://support.apple.com/de-de/102445">Mehr bei Apple ↗</a>`:
-`<ol><li>Under Assets, download the Pelû ZIP file. Unzip it and drag Pelu.app to Applications.</li>
-<li>Double-click Pelû. If it opens, you’re all set.</li>
-<li>If macOS can’t verify Pelû, dismiss the message. Pelû is signed locally and hasn’t been notarized by Apple yet.</li>
-<li>If you trust the source and have checked the app, go to <b>System Settings → Privacy &amp; Security</b>. Click <b>Open Anyway</b> next to Pelû and confirm.</li></ol>
-On a managed Mac, contact your IT team if access is restricted. <a href="https://support.apple.com/en-us/102445">Learn more at Apple ↗</a>`;
+`<ol><li>Lade auf GitHub unter „Assets“ die ZIP-Datei von Pelû herunter.</li>
+<li>Öffne im Finder den Ordner „Downloads“. Entpacke die ZIP-Datei mit einem Doppelklick und ziehe Pelu.app in den Ordner „Programme“.</li>
+<li>Öffne Pelû dort per Doppelklick. Sobald das Fenster erscheint, kannst du loslegen.</li></ol>
+<b>Falls macOS Pelû nicht verifizieren kann</b>
+<p>Pelû ist lokal signiert und bisher nicht von Apple notarisiert. Wenn du die App geprüft hast und der Quelle vertraust, kannst du sie so öffnen:</p>
+<ol><li>Schließe den Hinweis und wähle im Apple-Menü  die „Systemeinstellungen“.</li>
+<li>Klicke auf „Datenschutz und Sicherheit“ und scrolle zum Abschnitt „Sicherheit“.</li>
+<li>Klicke bei Pelû auf <b>„Dennoch öffnen“</b>. Bestätige die Anfrage und klicke auf „Öffnen“.</li></ol>
+<a href="https://support.apple.com/de-de/102445">Anleitung von Apple ↗</a>`:
+`<ol><li>On GitHub, download the Pelû ZIP file under Assets.</li>
+<li>In Finder, open Downloads. Double-click the ZIP file to unzip it, then drag Pelu.app to Applications.</li>
+<li>Double-click Pelû in Applications. Once the window opens, you’re ready to go.</li></ol>
+<b>If macOS can’t verify Pelû</b>
+<p>Pelû is signed locally and hasn’t been notarized by Apple yet. If you’ve checked the app and trust the source, follow these steps:</p>
+<ol><li>Dismiss the alert and choose System Settings from the Apple menu .</li>
+<li>Click Privacy &amp; Security and scroll down to Security.</li>
+<li>Click <b>Open Anyway</b> next to Pelû. Confirm when prompted, then click Open.</li></ol>
+<a href="https://support.apple.com/en-us/102445">Apple’s guide ↗</a>`;
 const copy=de?['Handbuch','Einfach loslegen.','Für eine Notiz oder ein Skript brauchst du kein ganzes Projekt. Öffne eine Datei oder einen Ordner auf deinem Mac und schreib direkt los.','Pelû 0.22 für Mac laden','Stabile Version · Intel und Apple Silicon','Pelû im Alltag','PDF laden ↓','Alle Versionen und Betas ↗']:['User guide','Just start writing.','A note or a script shouldn’t need a whole project. Open a file or folder on your Mac and start typing.','Get Pelû 0.22 for Mac','Stable release · Intel and Apple Silicon','Using Pelû','Download PDF ↓','All releases and betas ↗'];
 ['guideLink','title','intro','download','notice','heading','pdf','releases'].forEach((id,i)=>el(id).textContent=copy[i]);
 el('pdf').href='Pelu-'+lang.toUpperCase()+'.pdf';
