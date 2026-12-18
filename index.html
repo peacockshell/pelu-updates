@@ -206,7 +206,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="hero">
 <h1><span id="title"></span> <em id="accent"></em></h1>
 <p id="intro"></p>
-<a class="cta" href="https://github.com/peacockshell/pelu-updates/releases/download/build-34/Pelu-0.34-34.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download"></span></a>
+<a class="cta" href="https://github.com/peacockshell/pelu-updates/releases/download/build-37/Pelu-0.37-37.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download"></span></a>
 <small id="notice"></small>
 <details id="install"><summary><span id="installTitle"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="installSteps"></div></details>
 </section>
@@ -321,7 +321,7 @@ el('installSteps').innerHTML=de?
 const copy=de?['Funktionen','Skripte schreiben.','Ohne Setup.','Ein schlanker Editor für Skripte, Konfigurationsdateien und Notizen auf dem Mac.','Für Mac laden','Alles Wichtige auf einen Blick.','Handbuch (PDF) ↓','Versionshinweise']:['Features','Write scripts.','Skip the setup.','A lightweight Mac editor for scripts, configuration files and everyday notes.','Download for Mac','Everything you need. Beautifully simple.','User guide (PDF) ↓','Release notes'];
 ['guideLink','title','accent','intro','download','heading','pdf','releases'].forEach((id,i)=>el(id).textContent=copy[i]);
 
-el('notice').textContent='Pelû 0.34 · macOS 14+ · Intel & Apple Silicon';
+el('notice').textContent='Pelû 0.37 · macOS 14+ · Intel & Apple Silicon';
 el('pdf').href='https://peacockshell.github.io/pelu-updates/Pelu-'+lang.toUpperCase()+'.pdf';
 document.querySelector('.grid').innerHTML=features[lang].map(([title,body],i)=>`<article>${icon(icons[i],colors[i])}<h3>${title}</h3><p>${body}</p></article>`).join('');
 }
