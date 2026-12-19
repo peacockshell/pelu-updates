@@ -206,7 +206,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="hero">
 <h1><span id="title"></span> <em id="accent"></em></h1>
 <p id="intro"></p>
-<a class="cta" href="https://github.com/peacockshell/pelu-updates/releases/download/build-37/Pelu-0.37-37.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download"></span></a>
+<a class="cta" href="https://github.com/peacockshell/pelu-updates/releases/download/build-37/Pelu-0.37.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download"></span></a>
 <small id="notice"></small>
 <details id="install"><summary><span id="installTitle"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="installSteps"></div></details>
 </section>
@@ -312,10 +312,10 @@ el('light').setAttribute('aria-label',de?'Pelû in Sand mit einem Bash-Skript':'
 el('preview').setAttribute('aria-label',(de?'Illustration von Pelû in Soft Dark mit einem Bash-Skript für Backups':'Illustration of Pelû in Soft Dark with a Bash backup script').replace('Soft Dark',el('preview').classList.contains('sand')?'Sand':'Soft Dark'));
 el('installTitle').textContent=de?'Pelû zum ersten Mal öffnen':'Opening Pelû for the first time';
 el('installSteps').innerHTML=de?
-`<ol><li>Die heruntergeladene ZIP-Datei entpacken.</li>
+`<ol><li>Die heruntergeladene DMG-Datei öffnen.</li>
 <li>Pelu.app in „Programme“ ziehen und dort öffnen.</li></ol>
 <p>Pelû ist noch nicht von Apple notarisiert. Falls macOS die App nicht verifizieren kann, öffne sie nur bei vertrauenswürdiger Quelle über <b>Systemeinstellungen → Datenschutz und Sicherheit → Dennoch öffnen</b>. <a href="https://support.apple.com/de-de/102445">Mehr bei Apple ↗</a></p>`:
-`<ol><li>Unzip the downloaded file.</li>
+`<ol><li>Open the downloaded DMG file.</li>
 <li>Drag Pelu.app to Applications and open it there.</li></ol>
 <p>Pelû isn’t notarized by Apple yet. If macOS can’t verify the app, use <b>System Settings → Privacy &amp; Security → Open Anyway</b> only if you trust the source. <a href="https://support.apple.com/en-us/102445">Apple’s guide ↗</a></p>`;
 const copy=de?['Funktionen','Skripte schreiben.','Ohne Setup.','Ein schlanker Editor für Skripte, Konfigurationsdateien und Notizen auf dem Mac.','Für Mac laden','Alles Wichtige auf einen Blick.','Handbuch (PDF) ↓','Versionshinweise']:['Features','Write scripts.','Skip the setup.','A lightweight Mac editor for scripts, configuration files and everyday notes.','Download for Mac','Everything you need. Beautifully simple.','User guide (PDF) ↓','Release notes'];
